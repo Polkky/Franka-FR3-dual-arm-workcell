@@ -45,7 +45,7 @@ def generate_launch_description():
     fr3_xacro_file = os.path.join(
         get_package_share_directory('fr3dualarm_workcell'),
         'urdf',
-        'fr3dual.gazebo.xacro'   # FR3 xacro file from franka_ros2
+        'fr3dual.gazebo.xacro'
     )
     gz_world_file = os.path.join(
         get_package_share_directory('fr3dualarm_workcell'),
@@ -155,23 +155,27 @@ def generate_launch_description():
         ),
         ExecuteProcess(
             # direct ros2 cmd didn't work for setting the param manually, not ideal
-            # has a simple 'do sleep 3' to make sure initialization is properly finished, also not ideal
+            # has a simple 'sleep 3' to make sure initialization is properly finished, also not ideal
             cmd = [
                 'bash', '-c',
+                'sleep 3; '
                 'until ros2 param set /controller_manager left_fr3_arm_controller.type '
-                'joint_trajectory_controller/JointTrajectoryController; do sleep 3; done && '
-                f'ros2 run controller_manager spawner left_fr3_arm_controller '
-                f'--param-file {arm_controller} --controller-manager-timeout 60 '
+                'joint_trajectory_controller/JointTrajectoryController '
+                f'&& ros2 run controller_manager spawner left_fr3_arm_controller '
+                f'--param-file {arm_controller} --controller-manager-timeout 60; '
+                'do sleep 1; done'
             ],
             output = 'screen'
         ),
         ExecuteProcess(
             cmd = [
                 'bash', '-c',
+                'sleep 3; '
                 'until ros2 param set /controller_manager right_fr3_arm_controller.type '
-                'joint_trajectory_controller/JointTrajectoryController; do sleep 1; done && '
-                f'ros2 run controller_manager spawner right_fr3_arm_controller '
-                f'--param-file {arm_controller} --controller-manager-timeout 60 '
+                'joint_trajectory_controller/JointTrajectoryController '
+                f'&& ros2 run controller_manager spawner right_fr3_arm_controller '
+                f'--param-file {arm_controller} --controller-manager-timeout 60; '
+                'do sleep 1; done'
             ],
             output = 'screen'
         ),
@@ -211,7 +215,10 @@ def generate_launch_description():
     moveit_controllers = {'moveit_simple_controller_manager': moveit_yaml,
                         'moveit_controller_manager': 'moveit_simple_controller_manager/MoveItSimpleControllerManager',}
 
-    # one node will create two move groups for separate planning between arms
+    # one node will create two move groups for separate planning between arms (7x2 joints),
+    # this should also work for single group spanning both robots (14 joints) since those groups are
+    # defined separately in the semantic xacro and OMPL config
+    # RViz will default to the dual_arm group, but it can be changed from the Motion Planning group drop down menu
     move_group_node = Node(
         package = 'moveit_ros_move_group',
         executable = 'move_group',

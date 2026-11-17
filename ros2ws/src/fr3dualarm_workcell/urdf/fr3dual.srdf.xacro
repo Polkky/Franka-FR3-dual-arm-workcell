@@ -81,4 +81,10 @@
   <xacro:cross_arm_loop left_idx="3" right_idx_start="0" right_idx_end="2"/>
   <xacro:cross_arm_loop left_idx="4" right_idx_start="0" right_idx_end="2"/>
 
+  <!-- group for both arms -->
+  <group name="fr3_dual_arm">
+    <group name="left_fr3_arm"/>
+    <group name="right_fr3_arm"/>
+  </group>
+
 </robot>
