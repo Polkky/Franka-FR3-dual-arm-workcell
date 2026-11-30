@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- this and other xacros follow the same format as the franka_ros2 single arm -->
+<!-- this urdf is based on the simulation-side fr3dual.gazebo.xacro, but with real hardware interfaces and control -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="fr3dual">
+
+    <!-- ARGUMENTS -->
+    <xacro:arg name="robot_type" default="fr3"/>
+    <xacro:arg name="left_prefix" default="left"/>
+    <xacro:arg name="right_prefix" default="right"/>
+    <xacro:arg name="hand" default="true"/>
+    <xacro:arg name="ee_id" default="franka_hand"/>
+    <!-- (REAL ARGS) -->
+    <xacro:arg name="use_fake_hardware" default="false"/>
+    <xacro:arg name="fake_sensor_commands" default="false"/>
+    <xacro:arg name="robot_ip_left" default="172.16.0.2"/>
+    <xacro:arg name="robot_ip_right" default="172.16.0.21"/>
+
+    <xacro:arg name="include_self_collision_geometry" default="false"/>
+
+    <!-- POSE -->
+    <xacro:arg name="xyz" default="0 0 0"/>
+    <xacro:arg name="rpy" default="0 0 0"/>
+
+    <!-- INCLUSIONS -->
+    <!-- ================================================================ -->
+    <!-- ros_control -->
+    <xacro:include filename="$(find fr3dualarm_workcell)/urdf/fr3dual.ros2_control.xacro"/>
+    <!-- real franka hardware-plugin (from franka_ros2) -->
+    <xacro:include filename="$(find franka_hardware)/ros2_control/franka_arm_hardware_plugins.xacro"/>
+    <!-- real ros2_control hardware interface (from franka_ros2) -->
+    <xacro:include filename="$(find franka_hardware)/ros2_control/franka_arm.ros2_control.xacro"/>
+
+    <xacro:property name="L_prefix" value="$(arg left_prefix)"/>
+    <xacro:property name="R_prefix" value="$(arg right_prefix)"/>
+
+    <link name="world"/>
+    <joint name="world_joint" type="fixed">
+      <origin xyz="$(arg xyz)" rpy="$(arg rpy)"/>
+      <parent link="world"/>
+      <child link="base"/>
+    </joint>
+
+    <!-- ROBOT INCLUSION (!!!) -->
+    <xacro:include filename="$(find fr3dualarm_workcell)/urdf/fr3dual.urdf.xacro"/>
+
+    <!-- ros2_control real hardware interface, one for each arm -->
+    <xacro:franka_arm_ros2_control
+        robot_type="$(arg robot_type)"
+        arm_prefix="$(arg left_prefix)_"
+        include_effort_command="true"
+        include_finger_joint="false"
+        is_async="false"
+        thread_priority="98">
+        <hardware_plugin>
+          <xacro:franka_selected_arm_hardware_plugin
+            use_fake_hardware="$(arg use_fake_hardware)"
+            robot_ip="(arg robot_ip_left)"
+            arm_prefix="$(arg left_prefix)_"
+            fake_sensor_commands="$(arg fake_sensor_commands)"/>
+        </hardware_plugin>
+    </xacro:franka_arm_ros2_control>
+
+    <xacro:franka_arm_ros2_control
+        robot_type="$(arg robot_type)"
+        arm_prefix="$(arg right_prefix)_"
+        include_effort_command="true"
+        include_finger_joint="false"
+        is_async="false"
+        thread_priority="98">
+        <hardware_plugin>
+          <xacro:franka_selected_arm_hardware_plugin
+            use_fake_hardware="$(arg use_fake_hardware)"
+            robot_ip="(arg robot_ip_right)"
+            arm_prefix="$(arg right_prefix)_"
+            fake_sensor_commands="$(arg fake_sensor_commands)"/>
+        </hardware_plugin>
+    </xacro:franka_arm_ros2_control>
+
+</robot>

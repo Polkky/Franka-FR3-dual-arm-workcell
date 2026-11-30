@@ -40,24 +40,7 @@ def launch_setup(context):
     fr3_xacro_file = os.path.join(
         get_package_share_directory('fr3dualarm_workcell'),
         'urdf',
-        'fr3dual.urdf.xacro'    # urdf should work but won't be the same as gazebo xacro
-    )
-    gz_world_file = os.path.join(
-        get_package_share_directory('fr3dualarm_workcell'),
-        'worlds',
-        'workcell.sdf'
-    )
-    os.environ['GZ_SIM_RESOURCE_PATH'] = os.path.dirname(
-        get_package_share_directory('franka_description'))
-    gz_world = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(
-            PathJoinSubstitution([
-                FindPackageShare('ros_gz_sim'),
-                'launch',
-                'gz_sim.launch.py',
-            ])
-        ),
-        launch_arguments = {'gz_args': f'-r {gz_world_file}'}.items(),
+        'fr3dual_real.urdf.xacro'    # urdf should work but won't be the same as gazebo xacro
     )
 
     fr3_desc_config = xacro.process_file(
