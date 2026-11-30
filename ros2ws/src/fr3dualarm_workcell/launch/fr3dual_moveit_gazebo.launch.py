@@ -118,7 +118,7 @@ def generate_launch_description():
             'start_state_max_bounds_error': 0.1,
         }
     }
-    ompl_planning_yaml = load_yaml('franka_fr3_moveit_config', 'config/ompl_planning.yaml')
+    ompl_planning_yaml = load_yaml('fr3dualarm_workcell', 'config/fr3dual_omplplan.yaml')
     ompl_planning_pipeline_config['move_group'].update(ompl_planning_yaml)
 
 
