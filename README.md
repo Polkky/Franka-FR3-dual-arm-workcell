@@ -69,9 +69,9 @@ ros2 launch fr3dualarm_workcell fr3dual_moveit_gazebo.launch.py
 
 To run the real workcell bringup:
 ```bash
-ros2 launch fr3dualarm_workcell bringup_real_fr3dual.launch.py robot_ip:=... arm_prefix:=...
+ros2 launch fr3dualarm_workcell bringup_real_fr3dual.launch.py robot_ip:=... arm_prefix:=... namespace:=...
 ```
-Run these on both PCs with their own corresponding robot_ip and arm_prefix ('left' and 'right') launch arguments.
+Run these on both PCs with their own corresponding robot_ip, namespace (e.g. 'left' and 'right') and arm_prefix ('left' and 'right') launch arguments.
 
 To run the real moveit launch file:
 ```bash
