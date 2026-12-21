@@ -4,7 +4,7 @@ import os
 from ament_index_python.packages import get_package_share_directory
 import xacro
 from launch_ros.actions import Node
-from launch.actions import Shutdown, DeclareLaunchArgument, RegisterEventHandler, IncludeLaunchDescription, ExecuteProcess
+from launch.actions import Shutdown, DeclareLaunchArgument, RegisterEventHandler, IncludeLaunchDescription, ExecuteProcess, OpaqueFunction
 from launch.substitutions import PathJoinSubstitution, LaunchConfiguration
 from launch import LaunchDescription
 import yaml
