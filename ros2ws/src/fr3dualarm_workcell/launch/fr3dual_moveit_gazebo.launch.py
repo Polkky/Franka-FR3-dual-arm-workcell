@@ -187,7 +187,7 @@ def generate_launch_description():
         executable = 'create',
         namespace = '',
         arguments = ['-topic', '/robot_description',
-                    '-x', '0.0', '-y', '0.0', '-z', '0.855',],     # dual arms base coordinates
+                    '-x', '0.0', '-y', '0.0', '-z', '0.855',],     # dual arms base coordinates, table surface of real work cell
         output = 'screen'
     )
     rosgz_bridge = Node(

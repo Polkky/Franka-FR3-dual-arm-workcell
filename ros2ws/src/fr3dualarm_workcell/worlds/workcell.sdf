@@ -33,6 +33,7 @@
     </light>
 
     <!-- the large table, z pose offset is half of z size -->
+    <!-- uses real work cell measurements -->
     <model name="box_table">
       <pose>0 0 0.4275 0 0 0</pose>
       <static>true</static>
@@ -59,6 +60,7 @@
     </model>
 
     <!-- the side pedestal in a certain configuration (it is adjustable) -->
+    <!-- uses real work cell measurements -->
     <model name="pillar_table">
       <pose>0.145 -1.145 0.501 0 0 0</pose>
       <static>true</static>
