@@ -62,10 +62,23 @@ To test that franka_ros2 works:
 ros2 launch franka_fr3_moveit_config moveit.launch.py robot_ip:=dont-care use_fake_hardware:=true
 ```
 
-To run fr3dualarm_workcell moveit launch file:
+To run the simulation moveit launch file:
 ```bash
 ros2 launch fr3dualarm_workcell fr3dual_moveit_gazebo.launch.py
 ```
+
+To run the real workcell bringup:
+```bash
+ros2 launch fr3dualarm_workcell bringup_real_fr3dual.launch.py robot_ip:=... arm_prefix:=...
+```
+Run these on both PCs with their own corresponding robot_ip and arm_prefix ('left' and 'right') launch arguments.
+
+To run the real moveit launch file:
+```bash
+ros2 launch fr3dualarm_workcell real_fr3dual_moveit.launch.py
+```
+
+
 Test motion planning by checking the 'Motion planning' box and moving the robot goal state.
 Then click 'Plan' in the bottom left panel to plan the motion, and 'Execute' to accomplish the motion.
 The robot should move in both RViz and Gazebo. Planning a second time will fail due to control issues on the last joint.
