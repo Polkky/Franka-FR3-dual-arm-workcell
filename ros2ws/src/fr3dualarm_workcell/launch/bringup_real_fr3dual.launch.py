@@ -44,9 +44,9 @@ def launch_setup(context):
 
     # make own (single arm) one if want to change something
     arm_controller = os.path.join(
-        get_package_share_directory('franka_bringup'),
+        get_package_share_directory('fr3dualarm_workcell'),
         'config',
-        'controllers.yaml'
+        'real_fr3dual_controllers.yaml'
     )
 
     nodes = [
@@ -63,9 +63,9 @@ def launch_setup(context):
             namespace = namespace,
             parameters = [
                 arm_controller,
-                {'robot_type': robot_type},
-                {'load_gripper': load_gripper == 'true'},
-                {'arm_prefix': arm_prefix},
+                #{'robot_type': robot_type},
+                #{'load_gripper': load_gripper == 'true'},
+                #{'arm_prefix': arm_prefix},
             ],
             output = 'screen',
             on_exit = Shutdown()

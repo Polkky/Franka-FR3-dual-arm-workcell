@@ -51,7 +51,7 @@ def launch_setup(context):
             'ee_id': franka_hand,
             #'robot_ip': robot_ip, # unused (?)
             'left_prefix': 'left',
-            'right_prfeix': 'right',
+            'right_prefix': 'right',
             #'use_fake_hardware': use_fake_hardware, # unused (?)
             #'fake_sensor_commands': fake_sensor_commands # unused (?)
         }
