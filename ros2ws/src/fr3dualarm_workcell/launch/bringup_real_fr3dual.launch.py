@@ -70,6 +70,17 @@ def launch_setup(context):
             output = 'screen',
             on_exit = Shutdown()
         ),
+        # spawn the arm controllers like in the simulation
+        Node(
+            package = 'controller_manager',
+            executable = 'spawner',
+            namespace = namespace,
+            arguments = [f'{arm_prefix}_fr3_arm_controller', '--param-file', arm_controller,
+                        '--controller-manager-timeout', '60', '--controller-ros-args',
+                        f'--remap {arm_prefix}_fr3_arm_controller/follow_joint_trajectory
+                        :=/{arm_prefix}_fr3_arm_controller/follow_joint_trajectory'],
+            output = 'screen'
+        ),
         # keep source topics the same for joint_state_publisher and broadcaster spawner
         Node(
             package = 'joint_state_publisher',

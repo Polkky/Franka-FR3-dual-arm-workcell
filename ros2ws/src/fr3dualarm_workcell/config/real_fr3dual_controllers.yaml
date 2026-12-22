@@ -1,19 +1,20 @@
-controller_manager:
-  ros__parameters:
-    update_rate: 1000
-    thread_priority: 98
-    overruns:
-      manage: false
-      print_warnings: false
-    
-    joint_state_broadcaster:
-      type: joint_state_broadcaster/JointStateBroadcaster
-    left_fr3_arm_controller:
-      type: joint_trajectory_controller/JointTrajectoryController
-    right_fr3_arm_controller:
-      type: joint_trajectory_controller/JointTrajectoryController
-
 /**:
+  controller_manager:
+    ros__parameters:
+      update_rate: 1000
+      thread_priority: 98
+      overruns:
+        manage: false
+        print_warnings: false
+      
+      joint_state_broadcaster:
+        type: joint_state_broadcaster/JointStateBroadcaster
+      left_fr3_arm_controller:
+        type: joint_trajectory_controller/JointTrajectoryController
+      right_fr3_arm_controller:
+        type: joint_trajectory_controller/JointTrajectoryController
+
+
   left_fr3_arm_controller:
     ros__parameters:
       command_interfaces:

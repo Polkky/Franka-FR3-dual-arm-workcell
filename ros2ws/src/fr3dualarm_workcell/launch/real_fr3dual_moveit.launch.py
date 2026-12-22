@@ -121,7 +121,7 @@ def launch_setup(context):
                      {'use_sim_time': False}],
     )
 
-    trajectory = {'moveit_manage_controllers': True, 'trajectory_execution.allowed_execution_duration_scaling': 1.2,
+    trajectory = {'moveit_manage_controllers': False, 'trajectory_execution.allowed_execution_duration_scaling': 1.2,
                 'trajectory_execution.allowed_goal_duration_margin': 0.5, 'trajectory_execution.allowed_start_tolerance': 0.01,}
     planning_scene_monitor_params = {'publish_planning_scene': True, 'publish_geometry_updates': True, 'publish_state_updates': True,
                                     'publish_transforms_updates': True,}
