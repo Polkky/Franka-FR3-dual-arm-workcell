@@ -53,13 +53,13 @@
 
   <!-- !!! THIS IS WHERE THE XYZ OFFSETS OF THE ROBOTS ARE HARDCODED !!! -->
   <!-- left xyz and rpy offset with the world -->
-  <xacro:arg name="left_xyz" default="-0.314 0.366 0"/>
+  <xacro:arg name="left_xyz" default="0.123 -1.145 0.147"/>
   <xacro:arg name="left_rpy" default="0 0 0"/>
 
   <!-- !!! THIS IS WHERE THE XYZ OFFSETS OF THE ROBOTS ARE HARDCODED !!! -->
   <!-- Uses measurements from real work cell -->
   <!-- right robot xyz and rpy offset with the world -->
-  <xacro:arg name="right_xyz" default="0.145 -1.145 0.147"/>
+  <xacro:arg name="right_xyz" default="-0.246 0.366 0"/>
   <xacro:arg name="right_rpy" default="0 0 0"/>
 
   <!-- frame to which we attach the robot -->

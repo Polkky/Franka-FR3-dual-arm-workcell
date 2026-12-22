@@ -51,18 +51,18 @@
               <size>0.994 1.315 0.855</size>
             </box>
           </geometry>
+          <material>
+            <ambient>0.1 0.1 0.1 1</ambient>
+            <diffuse>0.1 0.1 0.1 1</diffuse>
+          </material>
         </visual>
-        <material>
-          <ambient>0 0 0 1</ambient>
-          <diffuse>0 0 0 1</diffuse>
-        </material>
       </link>
     </model>
 
     <!-- the side pedestal in a certain configuration (it is adjustable) -->
     <!-- uses real work cell measurements -->
     <model name="pillar_table">
-      <pose>0.145 -1.145 0.501 0 0 0</pose>
+      <pose>0.0895 -1.145 0.501 0 0 0</pose>
       <static>true</static>
       <link name="link">
         <collision name="collision">
@@ -78,11 +78,11 @@
               <size>0.267 0.237 1.002</size>
             </box>
           </geometry>
+          <material>
+            <ambient>0.1 0.1 0.1 1</ambient>
+            <diffuse>0.1 0.1 0.1 1</diffuse>
+          </material>
         </visual>
-        <material>
-          <ambient>0 0 0 1</ambient>
-          <diffuse>0 0 0 1</diffuse>
-        </material>
       </link>
     </model>
     
