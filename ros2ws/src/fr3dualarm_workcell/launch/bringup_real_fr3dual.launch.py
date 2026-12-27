@@ -76,9 +76,8 @@ def launch_setup(context):
             executable = 'spawner',
             namespace = namespace,
             arguments = [f'{arm_prefix}_fr3_arm_controller', '--param-file', arm_controller,
-                        '--controller-manager-timeout', '60', '--controller-ros-args',
-                        f'--remap {arm_prefix}_fr3_arm_controller/follow_joint_trajectory
-                        :=/{arm_prefix}_fr3_arm_controller/follow_joint_trajectory'],
+                        '--controller-manager-timeout', '60', '--controller-ros-args', '--service-call-timeout', '30',
+                        f'--remap {arm_prefix}_fr3_arm_controller/follow_joint_trajectory:=/{arm_prefix}_fr3_arm_controller/follow_joint_trajectory'],
             output = 'screen'
         ),
         # keep source topics the same for joint_state_publisher and broadcaster spawner

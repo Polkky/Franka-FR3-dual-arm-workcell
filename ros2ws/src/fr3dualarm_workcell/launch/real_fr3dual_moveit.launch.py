@@ -146,7 +146,15 @@ def launch_setup(context):
     )
     # use_sim_time may need to be set back to True
 
+    # this publishes the world frame transform, should fix the 'No fixed world frame' global status error in RViz
+    frame_transform = Node(
+        package = 'tf2_ros',
+        executable = 'static_transform_publisher',
+        arguments = ['--frame-id', 'world', '--child-frame-id', 'base']
+    )
+
     nodes = [
+        frame_transform
         move_group_node,
         rviz_node,
     ]
