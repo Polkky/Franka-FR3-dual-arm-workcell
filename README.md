@@ -78,6 +78,12 @@ To run the real moveit launch file:
 ros2 launch fr3dualarm_workcell real_fr3dual_moveit.launch.py
 ```
 
+To move the robot(s) to the home position open a second terminal and run:
+```bash
+ros2 run fr3dualarm_move_test move_home
+```
+This defaults to moving both arms. Add 'left' or 'right' at the end to move only one arm.
+
 
 Test motion planning by checking the 'Motion planning' box and moving the robot goal state.
 Then click 'Plan' in the bottom left panel to plan the motion, and 'Execute' to accomplish the motion.
