@@ -66,7 +66,6 @@
         <xacro:franka_gazebo_hardware_plugin gazebo_effort="$(arg gazebo_effort)"/>
       </hardware_plugin>
     </xacro:fr3dual_ros2_control>
-    <xacro:franka_gazebo_ros2_control_system/>
 
     <xacro:fr3dual_ros2_control
         robot_type="$(arg robot_type)"
@@ -78,6 +77,7 @@
         <xacro:franka_gazebo_hardware_plugin gazebo_effort="$(arg gazebo_effort)"/>
       </hardware_plugin>
     </xacro:fr3dual_ros2_control>
+    
     <xacro:franka_gazebo_ros2_control_system/>
 
     <!-- Arm IMUs -->

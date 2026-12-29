@@ -208,7 +208,8 @@ def generate_launch_description():
     trajectory = {'moveit_manage_controllers': True, 'trajectory_execution.allowed_execution_duration_scaling': 1.2,
                 'trajectory_execution.allowed_goal_duration_margin': 0.5, 'trajectory_execution.allowed_start_tolerance': 0.01,}
     planning_scene_monitor_params = {'publish_planning_scene': True, 'publish_geometry_updates': True, 'publish_state_updates': True,
-                                    'publish_transforms_updates': True,}
+                                    'publish_transforms_updates': True, 'publish_robot_description': True,
+                                    'publish_robot_description_semantic': True}
 
     # currently using basic fr3 control, change yaml file to something else later
     moveit_yaml = load_yaml('fr3dualarm_workcell', 'config/fr3dual_moveitcontroller.yaml')
