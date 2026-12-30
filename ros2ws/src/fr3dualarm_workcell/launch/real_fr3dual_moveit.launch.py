@@ -155,7 +155,7 @@ def launch_setup(context):
     )
 
     nodes = [
-        frame_transform
+        frame_transform,
         move_group_node,
         rviz_node,
     ]

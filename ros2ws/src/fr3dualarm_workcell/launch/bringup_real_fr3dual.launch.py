@@ -76,7 +76,9 @@ def launch_setup(context):
             executable = 'spawner',
             namespace = namespace,
             arguments = [f'{arm_prefix}_fr3_arm_controller', '--param-file', arm_controller,
-                        '--controller-manager-timeout', '60', '--controller-ros-args', '--service-call-timeout', '30',
+                        '--controller-manager-timeout', '60',
+                        '--service-call-timeout', '30',
+                        '--controller-ros-args',
                         f'--remap {arm_prefix}_fr3_arm_controller/follow_joint_trajectory:=/{arm_prefix}_fr3_arm_controller/follow_joint_trajectory'],
             output = 'screen'
         ),
